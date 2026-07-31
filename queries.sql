@@ -1,0 +1,30 @@
+-- View all doctors
+SELECT * FROM DOCTOR;
+
+-- View all patients
+SELECT * FROM PATIENT;
+
+-- View all appointments
+SELECT * FROM APPOINTMENT;
+
+-- Find appointments with doctor and patient names
+SELECT
+    A.APPOINTMENT_ID,
+    P.PATIENT_NAME,
+    D.DOCTOR_NAME,
+    D.SPECIALIZATION,
+    A.APPOINTMENT_DATE,
+    A.STATUS
+FROM APPOINTMENT A
+JOIN PATIENT P
+ON A.PATIENT_ID = P.PATIENT_ID
+JOIN DOCTOR D
+ON A.DOCTOR_ID = D.DOCTOR_ID;
+
+-- Count total patients
+SELECT COUNT(*) AS TOTAL_PATIENTS
+FROM PATIENT;
+
+-- Count total doctors
+SELECT COUNT(*) AS TOTAL_DOCTORS
+FROM DOCTOR;
